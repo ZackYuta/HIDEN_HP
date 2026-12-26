@@ -9,6 +9,8 @@
 python3 .tools/build_images.py --app ../HIDEN --shots ../HIDEN/appstore/screenshots/ja/APP_IPHONE_67
 # 2. index.html を作る（文言・項目は build_page.py を直す）
 python3 .tools/build_page.py
+# 2-2. diary.html を作る（開発日記。build_diary.py の ENTRIES のいちばん上に足す）
+python3 .tools/build_diary.py
 # 3. 文の決まりを確かめる（通らないと公開されない）
 python3 .claude/shared-tools/check_site.py
 # 4. 1ファイルの確認用 HTML を作る

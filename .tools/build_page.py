@@ -17,10 +17,10 @@ def step(id,mark,title,lead,items,pics=''):
     p=f'<div class="shots">{pics}</div>' if pics else ''
     return f'<section class="step {mark}{"" if pics else " nopic"}" id="{id}">\n<div class="text"><h3>{title}</h3>\n<p>{lead}</p>\n<div class="items">\n{"".join(item(*i) for i in items)}</div></div>\n{p}\n</section>\n'
 steps=[
-step('import','origin','レシピを取り込む','本でも Web でも、見つけたレシピをそのまま残せます。何度変えても、元レシピはいつでも見られます。',[
+step('import','origin','レシピを取り込む','本でも Web でも、お好きな AI の答えでも、そのまま残せます。何度変えても、元レシピはいつでも見られます。',[
 ('写真から','料理本や袋の裏のレシピを、撮って残せます','ホームの「＋」→「写真から」で、撮るか写真を選びます。確認の画面が開き、直してから保存できます。'),
 ('URL から','気になったページのレシピを、すぐ残せます','ホームの「＋」→「URL から」で、ページの URL を入れます。材料と手順が画面に並びます。'),
-('AI のリサーチ結果を貼る','AI に聞いたレシピも、同じレシピ帳に残せます','ホームの「＋」→「AI のリサーチ結果を貼る」で、AI の答えを貼ります。'),
+('AI のリサーチ結果を貼る','お使いのどの AI からでも、自由に取り込めます','ホームの「＋」→「AI のリサーチ結果を貼る」で、AI の答えを貼ります。'),
 ('ほかのアプリから送る','見ているページから、そのまま送れます','共有ボタンで「HIDEN に取り込む」を選びます。次に HIDEN を開くと、取り込み待ちの一覧に出ます。'),
 ('出典を登録する','どの本のレシピか、あとからわかります','写真から取り込むときに、本や雑誌を選びます。')]),
 step('cook','done','作る','材料と手順が1つの画面に並びます。作っている間、画面は消えません。',[
@@ -50,7 +50,8 @@ faq=[('写真の読み取りが間違っていました','数字や記号を読�
 ('人数を変えて作れますか','作れます。レシピの「作る」を押すと、何人分・何倍で作るかを選べます。'),
 ('ほかのアプリから送ったレシピが見つかりません','ホームの右上の、トレイの形のボタンを押すと、取り込み待ちの一覧が開きます。'),
 ('同じレシピが2つになってしまいました','いらないほうを長押しして「削除」で消せます。'),
-('AI の料金はかかりますか','HIDEN ではかかりません。'),
+('AI の料金はかかりますか','HIDEN ではかかりません。写真からの取り込みでも、かかりません。お使いの AI アプリの料金は、そのアプリの案内をご確認ください。'),
+('ふだん使っている AI からも取り込めますか','取り込めます。AI の種類は問いません。お好きな AI の答えを、ホームの「＋」→「AI のリサーチ結果を貼る」で貼ってください。'),
 ('データはどこに保存されますか','お使いの iPhone の中だけです。アプリを削除すると、データも消えます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。'),
 ('取り込んだレシピを公開してもよいですか','ご家庭での利用の範囲でお使いください。'),
 ('ここを見ても解決しないとき','アプリの 設定 ＞「使い方のガイド」もご覧ください。それでも解決しないときは、iPhone の機種・iOS の版・アプリの版（設定の下に出ます）と、どの画面で何をしたかを添えて、<a href="https://x.com/YutaZacky">X（@YutaZacky）</a>へお寄せください。')]
@@ -68,7 +69,7 @@ page=f'''<!DOCTYPE html>
 <body class="home">
 <header class="bar">
 <a class="brand" href="index.html"><img src="images/icon.png" width="40" height="40" alt="">HIDEN</a>
-<nav><a href="#guide">できること</a><a href="#faq">よくある質問</a></nav>
+<nav><a href="#guide">できること</a><a href="#faq">よくある質問</a><a href="diary.html">開発日記</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -100,7 +101,7 @@ page=f'''<!DOCTYPE html>
 {"".join(f"<details><summary><b>{q}</b></summary><p>{a}</p></details>{chr(10)}" for q,a in faq)}</div>
 </section>
 </main>
-<footer><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
+<footer><p><a href="diary.html">開発日記</a></p><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
 </body>
 </html>
 '''
