@@ -8,6 +8,8 @@
 規則:
   no-reason  理由を書かない          no-logic  アプリのロジック・技術を書かない
   fold-long  見える段落は 100 字まで  fold-faq  よくある質問は <details> にする
+  no-impl    実装の話（作った・足した・直した・対応した）を書かない
+  diary-good 開発日記・お知らせの <article> には、使う人にとっての良いところ（<li>）を必ず付ける
 
 見つかったら 1 で終わる。プライバシーポリシー・利用規約は見ない（LEGAL）。
 サイトの都合で要る言葉は、.claude/site-rules.json の {"allow": ["言葉"]} に書く。
@@ -25,6 +27,9 @@ SKIP_DIRS = {"node_modules", "build", "dist"}
 REASON = re.compile(r"ので|ため[、。]|ためです|なぜなら|理由は|(?:です|ます|ない|だ)から[、。]")
 LOGIC = re.compile(r"仕組み|しくみ|ロジック|アルゴリズム|係数|しきい値|閾値|内部で|内部処理|データ構造|データベース"
                    r"|機械学習|プロンプト|\b(?:OCR|API|LLM|JSON|Swift|SwiftUI|SwiftData|CloudKit|StoreKit|Vision)\b")
+IMPL = re.compile(r"実装|機能(?:を|の)?(?:追加|足し|搭載|開発)|(?:に|を)対応(?:しました|させ|済み)|不具合を(?:直|修正)|バグ|リファクタ|ソースコード"
+                  r"|アップデートしました|改修|フレームワーク|ライブラリ|サーバー|自動で(?:判定|判別|計算)|(?:画面|デザイン|UI)を(?:作り|選び|変え|見直し)")
+DIARY = re.compile(r"日記|お知らせ|更新履歴|リリース|ニュース")
 FAQ = re.compile(r"質問|\bFAQ\b|Q\s*&\s*A", re.I)
 BLOCKS = {"p", "li", "dd", "dt", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "figcaption", "td", "th", "title", "blockquote"}
 LONG = {"p", "li", "dd", "blockquote", "td"}
@@ -39,6 +44,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.texts, self.stack, self.faq = [], [], False
+        self.title, self.articles = "", []  # articles: (行, 良いところ（<li>）があるか)
 
     def folded(self):
         tags = [b["tag"] for b in self.stack]
@@ -73,6 +79,13 @@ class Page(HTMLParser):
                          self.faq if kind == "section" else block["faq"])
             if kind in REGIONS:
                 self.faq = False
+            if kind == "title":
+                self.title = block["text"]
+            if kind == "li" and block["text"].strip():
+                for outer in self.stack:
+                    outer["good"] = True
+            if kind == "article":
+                self.articles.append((block["line"], block.get("good", False)))
             self.stack.pop()
             if kind == tag:
                 break
@@ -99,7 +112,8 @@ def check(html, allow=()):
         for word in allow:
             plain = plain.replace(word, "")
         for rule, pattern, message in (("no-reason", REASON, "理由は書かない"),
-                                       ("no-logic", LOGIC, "アプリのロジック・技術は書かない")):
+                                       ("no-logic", LOGIC, "アプリのロジック・技術は書かない"),
+                                       ("no-impl", IMPL, "実装の話は書かない。使う人にとっての良さを書く")):
             m = pattern.search(plain)
             if m:
                 found.append((line, rule, f"{message}（「{m.group(0)}」）: {text[:40]}"))
@@ -108,6 +122,9 @@ def check(html, allow=()):
             found.append((line, "fold-long", f"見える文は {MAX_CHARS} 字まで（{len(text)} 字）。削るか <details> に入れる: {text[:40]}"))
         if faq and body and not folded:
             found.append((line, "fold-faq", f"よくある質問は <details> にする: {text[:40]}"))
+    if DIARY.search(page.title):
+        found += [(line, "diary-good", "使う人にとっての良いところ（<li>）が無い。書けない出来事は載せない")
+                  for line, has_good in page.articles if not has_good]
     return sorted(found)
 
 
