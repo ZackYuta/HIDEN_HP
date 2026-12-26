@@ -1,6 +1,6 @@
 /* 色はアプリの Assets.xcassets/Colors（ライト）に合わせる */
 :root {
-    --base: #fff4e6; --surface: #fff; --ink: #2b1b12; --sub: #6b4f3d;
+    --base: #f4e6cb; --surface: #fff; --ink: #2b1b12; --sub: #6b4f3d;
     --red: #c9361e; --red-text: #a3290f; --pink: #ffc9d6; --yellow: #ffe7b8; --green: #bfe3c9;
     --soft: #e3cdb6; --mute: #8a7c70;
     color-scheme: light;
@@ -8,7 +8,10 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-    margin: 0; background: var(--base); color: var(--ink);
+    margin: 0; color: var(--ink);
+    /* 巻物の紙。左右の端は、紙の縁のように少し濃くする */
+    background: linear-gradient(90deg, #8a5a2838, transparent 1.1rem calc(100% - 1.1rem), #8a5a2838),
+        url("images/paper.webp") top center / 460px auto, var(--base);
     font: 1rem/1.85 "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "BIZ UDPGothic", "Yu Gothic", sans-serif;
     line-break: strict; overflow-wrap: anywhere;
 }
@@ -74,6 +77,7 @@ details p { margin: 0; padding: 0 1rem 1rem; font-size: .95rem; }
 .plain details p { padding-top: .1rem; }
 
 @media (min-width: 48rem) {
+    body { background-size: auto, 920px auto; }
     .hero { grid-template-columns: 1.3fr 1fr; align-items: center; }
     .hero p { max-width: 30rem; font-size: 1.1rem; }
     .step { grid-template-columns: 1.3fr 1fr; gap: 3rem; padding-bottom: 5rem; }

@@ -19,6 +19,7 @@ def embed(m):
 
 page = (ROOT / "index.html").read_text(encoding="utf-8")
 css = (ROOT / "styles.css").read_text(encoding="utf-8")
+css = re.sub(r'(url)\("(images/[^"]+)"\)', lambda m: "url(" + embed(m).split("=", 1)[1] + ")", css)
 page = page.replace('<link rel="stylesheet" href="styles.css">', f"<style>{css}</style>")
 page = re.sub(r'(src|href)="(images/[^"]+)"', embed, page)
 page = re.sub(r'href="(index|privacy)\.html"', rf'href="{SITE}\1.html"', page)

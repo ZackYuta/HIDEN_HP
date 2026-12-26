@@ -7,6 +7,8 @@
 ```bash
 # 1. HP 用に切り取り・縮小して images/ に置く
 python3 .tools/build_images.py --app ../HIDEN --shots ../HIDEN/appstore/screenshots/ja/APP_IPHONE_67
+# 1-2. 背景の紙を作り直すとき（images/paper.webp）
+python3 .tools/build_background.py --app ../HIDEN
 # 2. index.html を作る（文言・項目は build_page.py を直す）
 python3 .tools/build_page.py
 # 3. 文の決まりを確かめる（通らないと公開されない）
