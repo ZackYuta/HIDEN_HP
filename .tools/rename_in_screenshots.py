@@ -3,7 +3,7 @@
 
 例:
   python3 .tools/rename_in_screenshots.py --app ../HIDEN --out .work/screenshots \\
-      --rename 元の名前=ひでお --rename 元の名前2=でんこ
+      --rename 元の名前=新しい名前 --rename 元の名前2=新しい名前2
 
 NOTE: このリポジトリは公開なので、元の名前はここに書かず、実行するときに渡す。
 """

@@ -70,6 +70,8 @@ summary:focus-visible { outline-offset: -4px; }
 details p { margin: 0; padding: 0 1rem 1rem; font-size: .95rem; }
 .plain h3 { margin-top: 1.75rem; }
 .plain p { margin: .4rem 0 0; }
+.plain .items { margin-top: 1.25rem; max-width: 40rem; }
+.plain details p { padding-top: .1rem; }
 
 @media (min-width: 48rem) {
     .hero { grid-template-columns: 1.3fr 1fr; align-items: center; }
