@@ -1,0 +1,61 @@
+# このリポジトリの直下を AWS（S3 + CloudFront）の hiden.yutazack.com へ公開する。
+# 構成と手順の正典は CliFit リポジトリの infra/static_hosting/README.md。
+#
+# NOTE: GitHub Pages（zackyuta.github.io/HIDEN_HP/）は App Store Connect に登録済みの URL なので、止めずに併用する。
+# NOTE: 公開リポジトリは実行ログも公開される。AWS のアカウント番号を含むロールの ARN は、Variables ではなく Secrets に置く。
+#   Secrets   : AWS_ROLE_ARN（このサイト専用の IAM ロール。OIDC）
+#   Variables : S3_BUCKET / CF_DISTRIBUTION_ID
+name: Deploy site to AWS
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  id-token: write               # OIDC で AWS のロールを引き受けるために必要
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+env:
+  SITE_HOST: hiden.yutazack.com
+  SOURCE_DIR: .
+  AWS_REGION: ap-northeast-1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+
+      - name: Sync to S3
+        run: |
+          set -euo pipefail
+          DEST="s3://${{ vars.S3_BUCKET }}/${SITE_HOST}/"
+          # リポジトリ直下を公開するので、隠しファイル（.git・.github など）と文書は上げない
+          EXCLUDES=(--exclude ".*" --exclude "*.md")
+          # 画像・CSS など: 1時間キャッシュ（HTML 以外）
+          aws s3 sync "${SOURCE_DIR}/" "${DEST}" --delete "${EXCLUDES[@]}" \
+            --exclude "*.html" --exclude "*.xml" --exclude "*.txt" \
+            --cache-control "public, max-age=3600"
+          # HTML・sitemap・robots: 5分キャッシュ（直したらすぐ反映したい）
+          aws s3 sync "${SOURCE_DIR}/" "${DEST}" --delete \
+            --exclude "*" --include "*.html" --include "*.xml" --include "*.txt" "${EXCLUDES[@]}" \
+            --cache-control "public, max-age=300"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" --paths "/*" > /dev/null
