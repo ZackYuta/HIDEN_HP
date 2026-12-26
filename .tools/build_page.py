@@ -46,10 +46,14 @@ im('home','ホーム。よく作るレシピのカードが並んでいる')),
 ]
 faq=[('写真の読み取りが間違っていました','数字や記号を読み違えることがあります。保存する前に、確認の画面で元のレシピと見比べて直してください。保存したあとは、レシピの … →「変更する」で直せます。'),
 ('元の分量に戻せますか','戻せます。次の日記で「イマイチ（戻す）」を選びます。元レシピや前の分量は、「変更」のタブでいつでも見られます。'),
+('変えた分量を次も使えますか','使えます。日記をつけるときにレシピを直して「変更」で保存すると、次からその分量が出ます。'),
+('人数を変えて作れますか','作れます。レシピの「作る」を押すと、何人分・何倍で作るかを選べます。'),
+('ほかのアプリから送ったレシピが見つかりません','ホームの右上の、トレイの形のボタンを押すと、取り込み待ちの一覧が開きます。'),
 ('同じレシピが2つになってしまいました','いらないほうを長押しして「削除」で消せます。'),
 ('AI の料金はかかりますか','HIDEN ではかかりません。'),
 ('データはどこに保存されますか','お使いの iPhone の中だけです。アプリを削除すると、データも消えます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。'),
-('取り込んだレシピを公開してもよいですか','ご家庭での利用の範囲でお使いください。')]
+('取り込んだレシピを公開してもよいですか','ご家庭での利用の範囲でお使いください。'),
+('ここを見ても解決しないとき','アプリの 設定 ＞「使い方のガイド」もご覧ください。それでも解決しないときは、iPhone の機種・iOS の版・アプリの版（設定の下に出ます）と、どの画面で何をしたかを添えて、<a href="https://x.com/YutaZacky">X（@YutaZacky）</a>へお寄せください。')]
 rec=Image.open(ROOT / 'images/recipe.webp').size
 page=f'''<!DOCTYPE html>
 <html lang="ja">
@@ -64,7 +68,7 @@ page=f'''<!DOCTYPE html>
 <body class="home">
 <header class="bar">
 <a class="brand" href="index.html"><img src="images/icon.png" width="40" height="40" alt="">HIDEN</a>
-<nav><a href="#guide">できること</a><a href="#faq">質問</a><a href="#contact">お問い合わせ</a></nav>
+<nav><a href="#guide">できること</a><a href="#faq">よくある質問</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -94,14 +98,6 @@ page=f'''<!DOCTYPE html>
 <h2>よくあるご質問</h2>
 <div class="items">
 {"".join(f"<details><summary><b>{q}</b></summary><p>{a}</p></details>{chr(10)}" for q,a in faq)}</div>
-</section>
-
-<section class="plain" id="contact">
-<h2>お問い合わせ</h2>
-<p>ご質問・ご要望・不具合のご報告は、<a href="https://x.com/YutaZacky">X（@YutaZacky）</a>までお寄せください。</p>
-<div class="items">
-<details><summary><b>不具合を報告するとき</b><span>書いていただけると助かること</span></summary><p>iPhone の機種・iOS の版・アプリの版（設定の下に出ます）と、どの画面で何をしたかをお書きください。</p></details>
-</div>
 </section>
 </main>
 <footer><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
