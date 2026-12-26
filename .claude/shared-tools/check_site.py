@@ -29,6 +29,7 @@ FAQ = re.compile(r"質問|\bFAQ\b|Q\s*&\s*A", re.I)
 BLOCKS = {"p", "li", "dd", "dt", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "figcaption", "td", "th", "title", "blockquote"}
 LONG = {"p", "li", "dd", "blockquote", "td"}
 HEADINGS = {"h1", "h2"}
+REGIONS = {"section", "article", "main", "header", "footer", "nav"}  # よくある質問の範囲は、この区切りで終わる
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -43,10 +44,10 @@ class Page(HTMLParser):
         tags = [b["tag"] for b in self.stack]
         return "details" in tags and "summary" not in tags
 
-    def add(self, kind, text, line=None):
+    def add(self, kind, text, line=None, faq=None):
         text = re.sub(r"\s+", " ", text).strip()
         if text:
-            self.texts.append((line or self.getpos()[0], kind, self.folded(), self.faq, text))
+            self.texts.append((line or self.getpos()[0], kind, self.folded(), self.faq if faq is None else faq, text))
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -54,8 +55,10 @@ class Page(HTMLParser):
             self.add(key, attrs.get(key) or "")
         if tag == "meta" and re.search(r"description|title", attrs.get("name") or attrs.get("property") or ""):
             self.add("meta", attrs.get("content") or "")
+        if tag in REGIONS:
+            self.faq = False
         if tag not in VOID:
-            self.stack.append({"tag": tag, "text": "", "line": self.getpos()[0]})
+            self.stack.append({"tag": tag, "text": "", "line": self.getpos()[0], "faq": self.faq})
 
     def handle_endtag(self, tag):
         if tag not in [b["tag"] for b in self.stack]:
@@ -66,7 +69,10 @@ class Page(HTMLParser):
             if kind in HEADINGS:
                 self.faq = bool(FAQ.search(block["text"]))
             if kind not in ("script", "style"):
-                self.add(kind if kind in BLOCKS else "text", block["text"], block["line"])
+                self.add(kind if kind in BLOCKS else "text", block["text"], block["line"],
+                         self.faq if kind == "section" else block["faq"])
+            if kind in REGIONS:
+                self.faq = False
             self.stack.pop()
             if kind == tag:
                 break
