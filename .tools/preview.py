@@ -22,7 +22,7 @@ page = (ROOT / (sys.argv[2] if len(sys.argv) > 2 else "index.html")).read_text(e
 css = (ROOT / "styles.css").read_text(encoding="utf-8")
 page = page.replace('<link rel="stylesheet" href="styles.css">', f"<style>{css}</style>")
 page = re.sub(r'(src|href)="(images/[^"]+)"', embed, page)
-page = re.sub(r'href="(index|privacy|diary)\.html"', rf'href="{SITE}\1.html"', page)
+page = re.sub(r'href="(index|privacy|diary|ai-tips)\.html(#[a-z]+)?"', rf'href="{SITE}\1.html\2"', page)
 out = Path(sys.argv[1])
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(page, encoding="utf-8")
