@@ -1,0 +1,21 @@
+# HP を作る道具
+
+`.` で始まるフォルダなので、S3 には上がらない（`deploy-site.yml` の `--exclude ".*"`）。
+
+準備: `pip install pillow numpy opencv-python-headless`。アプリのリポジトリ `HIDEN`（develop）を隣に clone しておく。
+
+```bash
+# 1. HP 用に切り取り・縮小して images/ に置く
+python3 .tools/build_images.py --app ../HIDEN --shots ../HIDEN/appstore/screenshots/ja/APP_IPHONE_67
+# 2. index.html を作る（文言・項目は build_page.py を直す）
+python3 .tools/build_page.py
+# 3. 文の決まりを確かめる（通らないと公開されない）
+python3 .claude/shared-tools/check_site.py
+# 4. 1ファイルの確認用 HTML を作る
+python3 .tools/preview.py .work/HIDEN_HP_preview.html
+```
+
+- 画像に写った名前を差し替えたいときだけ、1 の前に次を実行し、`--shots` に `.work/screenshots` を渡す（今の画像では使っていない）
+  `python3 .tools/rename_in_screenshots.py --app ../HIDEN --out .work/screenshots --rename 元の名前=新しい名前`
+- 見た目は `styles.css`。色はアプリの `Assets.xcassets/Colors` に合わせている
+- 項目は、アプリの「使い方のガイド」の分類に合わせている。文は写さず、HP の決まり（`.claude/CLAUDE.md`）で書く

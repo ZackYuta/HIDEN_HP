@@ -3,28 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIDEN：サポート</title>
+<title>HIDEN：家族のレシピ帳</title>
+<meta name="description" content="作るたびに少しずつ変えた分量やコツを、つぎたしの秘伝のタレのように重ねていく、家族のレシピ帳です。">
+<link rel="icon" href="images/icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
+<header class="bar">
+<a class="brand" href="index.html"><img src="images/icon.png" width="40" height="40" alt="">HIDEN</a>
+<nav><a href="#guide">できること</a><a href="#faq">質問</a><a href="#contact">お問い合わせ</a></nav>
+</header>
 <main>
-<h1>HIDEN</h1>
-<p>作るたびに少しずつ変えた分量やコツを、つぎたしの秘伝のタレのように重ねていく、家族のレシピ帳です。</p>
+<section class="hero">
+<div>
+<h1>作るたび、<br>わが家の味になる。</h1>
+<p>HIDEN は「秘伝」。作るたびに少しずつ変えた分量やコツを、つぎたしの秘伝のタレのように重ねていく、家族のレシピ帳です。</p>
+</div>
+<div class="shots"><img src="images/recipe.webp" width="720" height="1564" alt="バターケーキのレシピ。元レシピから今日までの変更が、1本の線でつながっている"></div>
+</section>
 
-<h2>使い方</h2>
-<p>アプリの 設定 ＞「使い方のガイド」「よくある質問」をご覧ください。</p>
+<section class="idea">
+<h2>レシピにも、家系図がある</h2>
+<p>本で見つけたバターケーキの砂糖を、80 g から60 g へ。変えたことが1本の線でつながり、わが家の味になるまでをたどれます。</p>
+<ul class="legend">
+<li><i class="m origin"></i>元レシピ</li><li><i class="m done"></i>変更</li><li><i class="m pending"></i>前回の案</li><li><i class="m drop"></i>お蔵入り</li><li><i class="m branch"></i>アレンジ</li>
+</ul>
+</section>
 
+<section id="guide">
+<h2>できること</h2>
+<p class="hint">項目を押すと、使い方が開きます。アプリの 設定 ＞「使い方のガイド」でも見られます。</p>
+<div class="line">
+<section class="step origin nopic" id="import">
+<div class="text"><h3>レシピを取り込む</h3>
+<p>本でも Web でも、見つけたレシピをそのまま残せます。何度変えても、元レシピはいつでも見られます。</p>
+<div class="items">
+<details><summary><b>写真から</b><span>料理本や袋の裏のレシピを、撮って残せます</span></summary><p>ホームの「＋」→「写真から」で、撮るか写真を選びます。確認の画面が開き、直してから保存できます。</p></details>
+<details><summary><b>URL から</b><span>気になったページのレシピを、すぐ残せます</span></summary><p>ホームの「＋」→「URL から」で、ページの URL を入れます。材料と手順が画面に並びます。</p></details>
+<details><summary><b>AI のリサーチ結果を貼る</b><span>AI に聞いたレシピも、同じレシピ帳に残せます</span></summary><p>ホームの「＋」→「AI のリサーチ結果を貼る」で、AI の答えを貼ります。</p></details>
+<details><summary><b>ほかのアプリから送る</b><span>見ているページから、そのまま送れます</span></summary><p>共有ボタンで「HIDEN に取り込む」を選びます。次に HIDEN を開くと、取り込み待ちの一覧に出ます。</p></details>
+<details><summary><b>出典を登録する</b><span>どの本のレシピか、あとからわかります</span></summary><p>写真から取り込むときに、本や雑誌を選びます。</p></details>
+</div></div>
+
+</section>
+<section class="step done" id="cook">
+<div class="text"><h3>作る</h3>
+<p>材料と手順が1つの画面に並びます。作っている間、画面は消えません。</p>
+<div class="items">
+<details><summary><b>人数・倍率を変える</b><span>分量を計算し直す手間がありません</span></summary><p>レシピの「作る」を押し、何人分・何倍で作るかを選びます。画面の分量が変わります。</p></details>
+<details><summary><b>手順を追いながら作る</b><span>次にすることが、ひと目でわかります</span></summary><p>済んだ手順を押すと薄くなり、次の手順に「次はここ」が付きます。手順ごとにタイマーとメモもあります。</p></details>
+</div></div>
+<div class="shots"><img src="images/cooking.webp" width="720" height="1564" alt="作る画面。1.5倍の材料と、手順1「バターと砂糖を白っぽくなるまで混ぜる」が並んでいる" loading="lazy"></div>
+</section>
+<section class="step done" id="grow">
+<div class="text"><h3>作ったあとに残す</h3>
+<p>「次は砂糖を減らそう」。その気づきが、次に作るときのレシピになります。</p>
+<div class="items">
+<details><summary><b>日記をつける</b><span>作った日の写真と感想を残せます</span></summary><p>作り終えたら「できた！ 日記をつける」を押します。写真・評価・メモを入れる画面が開きます。</p></details>
+<details><summary><b>変えた分量を残す</b><span>次に開くと、いちばん新しい分量が出ます</span></summary><p>日記をつけるときにレシピを直して「変更」で保存します。</p></details>
+<details><summary><b>前回の案を試す</b><span>試したかったことを、忘れません</span></summary><p>レシピに「前回の案」の札が付きます。作ったあとの日記で「よかった」か「イマイチ（戻す）」を選べます。</p></details>
+<details><summary><b>アレンジを別のレシピに</b><span>いつもの味を残したまま、新しい味を試せます</span></summary><p>レシピの … →「アレンジする」を選びます。別のレシピとして並びます。</p></details>
+<details><summary><b>AI に相談したコツを残す</b><span>AI に聞いたコツを、レシピと一緒に残せます</span></summary><p>レシピの … →「AI のコツを取り込む」を選び、開いた画面に AI の答えを貼ります。</p></details>
+<details><summary><b>手順の写真と表紙</b><span>写真で見返せるレシピになります</span></summary><p>手順の「写真を足す」で足せます。上の写真の「写真」ボタンで、表紙を選べます。</p></details>
+</div></div>
+<div class="shots"><img src="images/diary.webp" width="720" height="1564" alt="レシピの日記。作った日ごとに、評価と「焼き色がちょうど良くなった」などのメモが並んでいる" loading="lazy"></div>
+</section>
+<section class="step done" id="compare">
+<div class="text"><h3>違いとコツを見る</h3>
+<p>いつ、どこを変えて今の味になったのか、ひと目でわかります。</p>
+<div class="items">
+<details><summary><b>元レシピ・前の分量と比べる</b><span>変えた所に色が付きます</span></summary><p>「変更」のタブを開くと、変更が日付の順に並びます。家系図の点を押すと、そのときの変更が開きます。</p></details>
+<details><summary><b>コツを見る</b><span>同じコツを使う、ほかのレシピも見つかります</span></summary><p>手順の「コツ」を押すと、全文が出ます。</p></details>
+</div></div>
+<div class="shots"><img src="images/changes.webp" width="720" height="1069" alt="バターケーキの変更の一覧。砂糖を80gから60gにした日や、元に戻した案が順に並んでいる" loading="lazy"><img src="images/diff.webp" width="720" height="567" alt="変えたところの画面。砂糖80gから60gの行に色が付いている" loading="lazy"></div>
+</section>
+<section class="step branch" id="find">
+<div class="text"><h3>探す・整理する</h3>
+<p>作りたいレシピが、すぐ見つかります。</p>
+<div class="items">
+<details><summary><b>ピン留め・よく作る</b><span>いつものレシピが、ホームの上に並びます</span></summary><p>レシピを長押しして「ホームにピン留め」を選びます。</p></details>
+<details><summary><b>分類と検索</b><span>お菓子・主菜などの分類や、材料の名前で探せます</span></summary><p>ホームの上の札で分類を選ぶと、その一覧になります。検索欄には、レシピの名前か材料を入れます。</p></details>
+</div></div>
+<div class="shots"><img src="images/home.webp" width="720" height="1072" alt="ホーム。よく作るレシピのカードが並んでいる" loading="lazy"></div>
+</section>
+</div>
+</section>
+
+<section class="plain" id="faq">
 <h2>よくあるご質問</h2>
-<h3>写真の読み取りが間違っていました</h3>
-<p>写真の読み取りは、数字や記号を読み違えることがあります。保存する前の確認の画面で直せます。保存したあとは、レシピの … →「変更する」で直せます。</p>
-<h3>データはどこに保存されますか</h3>
-<p>お使いの iPhone の中だけです。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+<div class="items">
+<details><summary><b>写真の読み取りが間違っていました</b></summary><p>数字や記号を読み違えることがあります。保存する前に、確認の画面で元のレシピと見比べて直してください。保存したあとは、レシピの … →「変更する」で直せます。</p></details>
+<details><summary><b>元の分量に戻せますか</b></summary><p>戻せます。次の日記で「イマイチ（戻す）」を選びます。元レシピや前の分量は、「変更」のタブでいつでも見られます。</p></details>
+<details><summary><b>同じレシピが2つになってしまいました</b></summary><p>いらないほうを長押しして「削除」で消せます。</p></details>
+<details><summary><b>AI の料金はかかりますか</b></summary><p>HIDEN ではかかりません。</p></details>
+<details><summary><b>データはどこに保存されますか</b></summary><p>お使いの iPhone の中だけです。アプリを削除すると、データも消えます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></details>
+<details><summary><b>取り込んだレシピを公開してもよいですか</b></summary><p>ご家庭での利用の範囲でお使いください。</p></details>
+</div>
+</section>
 
+<section class="plain" id="contact">
 <h2>お問い合わせ</h2>
-<p>ご質問・ご要望・不具合のご報告は、<a href="https://x.com/YutaZacky">X（@YutaZacky）</a>までお寄せください。不具合のときは、iPhone の機種・iOS の版・アプリの版（設定の下に出ます）と、どの画面で何をしたかを書いていただけると助かります。</p>
-
-<p><a href="privacy.html">プライバシーポリシー</a></p>
+<p>ご質問・ご要望・不具合のご報告は、<a href="https://x.com/YutaZacky">X（@YutaZacky）</a>までお寄せください。</p>
+<div class="items">
+<details><summary><b>不具合を報告するとき</b><span>書いていただけると助かること</span></summary><p>iPhone の機種・iOS の版・アプリの版（設定の下に出ます）と、どの画面で何をしたかをお書きください。</p></details>
+</div>
+</section>
 </main>
-<footer><p>© 2026 HIDEN</p></footer>
+<footer><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
 </body>
 </html>
