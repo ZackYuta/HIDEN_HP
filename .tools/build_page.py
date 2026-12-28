@@ -5,7 +5,7 @@
 """
 from pathlib import Path
 
-from layout import FOOTER, head
+from layout import FOOTER, STORE_URL, head
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -62,6 +62,7 @@ page=head('HIDEN：家族のレシピ帳', '作るたびに少しずつ変えた
 <div>
 <h1>作るたび、<br>わが家の味になる。</h1>
 <p>HIDEN は「秘伝」。作るたびに少しずつ変えた分量やコツを、つぎたしの秘伝のタレのように重ねていく、家族のレシピ帳です。</p>
+<p class="get"><a class="store" href="{STORE_URL}">App Store でダウンロード</a><span>無料・iPhone 用</span></p>
 </div>
 <div class="shots"><img src="images/recipe.webp" width="{rec[0]}" height="{rec[1]}" alt="バターケーキのレシピ。元レシピから今日までの変更が、1本の線でつながっている"></div>
 </section>
