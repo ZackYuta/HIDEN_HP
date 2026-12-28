@@ -35,6 +35,9 @@ footer p { margin: .25rem 0; }
 
 .hero { display: grid; gap: 2rem; }
 .hero h1 { font-size: clamp(2rem, 9vw, 3.5rem); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1.5rem 0 0; }
+.get span { color: var(--sub); font-size: .9rem; }
+.store { display: inline-block; padding: .75rem 1.6rem; font-weight: 700; color: #fff; background: var(--red); border: 2px solid var(--ink); border-radius: 2rem; box-shadow: 3px 4px 0 var(--ink); text-decoration: none; }
 .idea, #guide, .plain { margin-top: 4.5rem; scroll-margin-top: 1rem; }
 .idea p, .plain p { max-width: 40rem; }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 1rem 0 0; font-size: .9rem; }

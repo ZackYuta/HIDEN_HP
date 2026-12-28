@@ -1,4 +1,5 @@
 """すべてのページで使う、上のメニューと下のリンク。ページを足したら MENU に書く。"""
+STORE_URL = "https://apps.apple.com/jp/app/hiden/id6850004365"
 MENU = [("index.html#guide", "できること"), ("index.html#faq", "よくある質問"), ("ai-tips.html", "AI活用のヒント"), ("diary.html", "開発日記")]
 
 
@@ -21,7 +22,7 @@ def head(title, description):
 '''
 
 
-FOOTER = '''<footer><p><a href="index.html">ホーム</a></p><p><a href="ai-tips.html">AI活用のヒント</a></p><p><a href="diary.html">開発日記</a></p><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
+FOOTER = f'''<footer><p><a href="{STORE_URL}">App Store でダウンロード</a></p><p><a href="index.html">ホーム</a></p><p><a href="ai-tips.html">AI活用のヒント</a></p><p><a href="diary.html">開発日記</a></p><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
 </body>
 </html>
 '''
