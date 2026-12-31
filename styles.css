@@ -112,5 +112,8 @@ details p { margin: 0; padding: 0 1rem 1rem; font-size: .95rem; }
 .verse { margin-top: 1.5rem; }
 .verse p { margin: 0; }
 .home .story { max-width: 40rem; }
+/* 英語は、1つの段落を続けて読めるように、文ごとに改行しない */
+:lang(en) .verse p { display: inline; }
+:lang(en) .verse p + p::before { content: " "; }
 .story .verse { margin-top: 2rem; font-size: 1.1rem; line-height: 2; }
 @media (min-width: 48rem) { .bar nav { margin-left: auto; } .bar .lang { order: 1; } }
