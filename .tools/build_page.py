@@ -5,6 +5,7 @@
 """
 from pathlib import Path
 
+import story
 from layout import FOOTER, STORE_URL, head
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,7 +58,7 @@ faq=[('写真の読み取りが間違っていました','数字や記号を読�
 ('取り込んだレシピを公開してもよいですか','ご家庭での利用の範囲でお使いください。'),
 ('ここを見ても解決しないとき','アプリの 設定 ＞「使い方のガイド」もご覧ください。それでも解決しないときは、iPhone の機種・iOS の版・アプリの版（設定の下に出ます）と、どの画面で何をしたかを添えて、<a href="https://x.com/YutaZacky">X（@YutaZacky）</a>へお寄せください。')]
 rec=Image.open(ROOT / 'images/recipe.webp').size
-page=head('HIDEN：家族のレシピ帳', '作るたびに少しずつ変えた分量やコツを、つぎたしの秘伝のタレのように重ねていく、家族のレシピ帳です。')+f'''<main>
+page=head('HIDEN：家族のレシピ帳', '作るたびに少しずつ変えた分量やコツを、つぎたしの秘伝のタレのように重ねていく、家族のレシピ帳です。', pair=('index.html', 'en.html'))+f'''<main>
 <section class="hero">
 <div>
 <h1>作るたび、<br>わが家の味になる。</h1>
@@ -73,6 +74,11 @@ page=head('HIDEN：家族のレシピ帳', '作るたびに少しずつ変えた
 <ul class="legend">
 <li><i class="m origin"></i>元レシピ</li><li><i class="m done"></i>変更</li><li><i class="m pending"></i>前回の案</li><li><i class="m drop"></i>お蔵入り</li><li><i class="m branch"></i>アレンジ</li>
 </ul>
+</section>
+
+<section class="idea" id="story">
+<h2>{story.JA_TITLE}</h2>
+{story.paragraphs(story.JA[:2])}<p><a href="story.html">続きを読む</a></p>
 </section>
 
 <section id="guide">
