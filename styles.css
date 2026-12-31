@@ -104,3 +104,16 @@ details p { margin: 0; padding: 0 1rem 1rem; font-size: .95rem; }
     .step.nopic { grid-template-columns: minmax(0, 38rem); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 言語の切り替え・作った想い */
+.lang { display: flex; gap: .25rem; padding: .2rem; font-size: .8rem; background: var(--surface); border: 2px solid var(--ink); border-radius: 2rem; }
+.lang a { padding: .3rem .8rem; border-radius: 2rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.lang a[aria-current] { background: var(--ink); color: #fff; font-weight: 700; }
+.verse { margin-top: 1.5rem; }
+.verse p { margin: 0; }
+.home .story { max-width: 40rem; }
+/* 英語は、1つの段落を続けて読めるように、文ごとに改行しない */
+:lang(en) .verse p { display: inline; }
+:lang(en) .verse p + p::before { content: " "; }
+.story .verse { margin-top: 2rem; font-size: 1.1rem; line-height: 2; }
+@media (min-width: 48rem) { .bar nav { margin-left: auto; } .bar .lang { order: 1; } }
