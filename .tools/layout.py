@@ -22,7 +22,7 @@ def head(title, description):
 '''
 
 
-FOOTER = f'''<footer><p><a href="{STORE_URL}">App Store でダウンロード</a></p><p><a href="index.html">ホーム</a></p><p><a href="ai-tips.html">AI活用のヒント</a></p><p><a href="diary.html">開発日記</a></p><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
+FOOTER = f'''<footer><p><a href="{STORE_URL}">App Store でダウンロード</a></p><p><a href="index.html">ホーム</a></p><p><a href="ai-tips.html">AI活用のヒント</a></p><p><a href="diary.html">開発日記</a></p><p><a href="updates.html">これまでの更新</a></p><p><a href="privacy.html">プライバシーポリシー</a></p><p>© 2026 HIDEN</p></footer>
 </body>
 </html>
 '''
