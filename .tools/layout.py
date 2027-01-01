@@ -1,5 +1,6 @@
 """すべてのページで使う、上のメニューと下のリンク。ページを足したら MENU に書く。"""
-STORE_URL = "https://apps.apple.com/jp/app/hiden/id6850004365"
+APP_ID = "6850004365"
+STORE_URL = f"https://apps.apple.com/jp/app/hiden/id{APP_ID}"
 MENU = [("index.html#guide", "できること"), ("index.html#faq", "よくある質問"), ("ai-tips.html", "AI活用のヒント"), ("diary.html", "開発日記")]
 
 
@@ -22,6 +23,7 @@ def head(title, description, lang="ja", pair=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id={APP_ID}">
 <title>{title}</title>
 <meta name="description" content="{description}">
 {alternates}<link rel="icon" href="images/icon.png">
